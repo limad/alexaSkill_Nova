@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Skill Alexa « Frida » : envoie la phrase de l'utilisateur au routeur vocal du
+"""Skill Alexa « Frida » (nom affiché : Assistant Nova) : envoie la phrase de l'utilisateur au routeur vocal du
 plugin Jeedom alexaapiv2 (interactions, IA), seul endpoint Jeedom appelé.
 
 Adapté de HomeAssistantAssist (https://github.com/fabianosan/HomeAssistantAssist)
@@ -211,8 +211,7 @@ class Turn(object):
         """Dit la réponse (et l'affiche sur un appareil à écran) ; si Jeedom propose un
         choix, le garde en session et attend."""
         self.session[SESSION_LAST_REPLY] = speech
-        if self.has_screen:
-            self.show_screen(speech)
+        self.reply_screen(speech)
         if options:
             self.session[SESSION_OPTIONS] = options
             return self.say(speech, keep_open=True, reprompt=self.texts["alexa_speak_choice_prompt"])
@@ -230,8 +229,7 @@ class Turn(object):
         last = self.session.get(SESSION_LAST_REPLY)
         if not last:
             return self.say_key("alexa_speak_nothing_to_repeat", keep_open=self.keep_open_after_answer())
-        if self.has_screen:
-            self.show_screen(last)
+        self.reply_screen(last)
         if self.session.get(SESSION_OPTIONS):
             return self.say(last, keep_open=True, reprompt=self.texts["alexa_speak_choice_prompt"])
         return self.say(last, keep_open=self.keep_open_after_answer())
@@ -275,13 +273,28 @@ class Turn(object):
             }},
         ))
 
-    def open_dashboard(self):
+    def reply_screen(self, reply=None):
+        """Écran d'une réponse (ou de l'accueil si `reply` est None) selon SCREEN_REPLY :
+        « card » = carte du skill, « open » = page du dashboard rouverte (un Echo Show qui
+        affichait homeDash le retrouve), « none » = aucune directive d'écran."""
         if not self.has_screen:
-            return self.say_key("alexa_speak_no_screen", keep_open=self.keep_open_after_answer())
+            return
+        mode = CONFIG.get("screen_reply", "card")
+        if mode == "open":
+            self.open_url()
+        elif mode == "card":
+            self.show_screen(reply)
+
+    def open_url(self):
         # OpenURL a besoin d'un document APL affiché : on rend un document vide.
         self.builder.add_directive(RenderDocumentDirective(token=APL_TOKEN, document=APL_EMPTY))
         self.builder.add_directive(ExecuteCommandsDirective(
             token=APL_TOKEN, commands=[OpenUrlCommand(source=DASHBOARD_URL)]))
+
+    def open_dashboard(self):
+        if not self.has_screen:
+            return self.say_key("alexa_speak_no_screen", keep_open=self.keep_open_after_answer())
+        self.open_url()
         self.builder.speak(helpers.ssml_safe(self.texts["alexa_speak_open_dashboard"]))
         return self.builder.response
 
@@ -299,8 +312,7 @@ class LaunchRequestHandler(AbstractRequestHandler):
         if failure:
             return failure
         turn.session[SESSION_CONVERSATION] = True
-        if turn.has_screen:
-            turn.show_screen()
+        turn.reply_screen()
         if CONFIG["suppress_greeting"]:
             turn.builder.ask(helpers.ssml_safe(turn.texts["alexa_speak_help"]))
             return turn.builder.response

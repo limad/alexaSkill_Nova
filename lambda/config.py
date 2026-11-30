@@ -14,4 +14,6 @@ VERIFY_SSL = True
 KEEP_SESSION_OPEN = True
 KEEP_SESSION_OPEN_ONESHOT = False
 SUPPRESS_GREETING = False
+# Écran après une réponse : "card" (carte du skill), "open" (rouvre JEEDOM_DASHBOARD), "none"
+SCREEN_REPLY = "card"
 DEBUG = False

@@ -212,6 +212,27 @@ class TestReplyScreen:
         assert data["welcome"] == "Bienvenue à la maison !"
         assert data["hint"].startswith("Touchez le bouton")
 
+    def test_open_mode_reopens_dashboard(self, setup):
+        # Echo Show qui affiche homeDash : la réponse ne le recouvre pas, la page est rouverte.
+        setup(screen_reply="open", jeedom_dashboard="http://192.168.1.10/plugins/homeDash/app/")
+        rb = run(query("température salon", apl=True))
+        render, execute = rb.directives
+        assert render.document == lf.APL_EMPTY
+        assert execute.commands[0].source == "http://192.168.1.10/plugins/homeDash/app/"
+        assert rb.speech == "C'est fait."
+        launch = run(make_input("LaunchRequest", apl=True))
+        assert launch.directives[0].document == lf.APL_EMPTY
+
+    def test_none_mode_sends_no_screen(self, setup):
+        setup(screen_reply="none")
+        assert run(query("température salon", apl=True)).directives == []
+        assert run(make_input("LaunchRequest", apl=True)).directives == []
+
+    def test_title_is_nova(self, setup):
+        setup()
+        data = run(make_input("LaunchRequest", apl=True)).directives[0].datasources["jeedom"]
+        assert data["title"] == "Assistant Nova"
+
 
 class TestRepeat:
     CONV = {lf.SESSION_CONVERSATION: True}

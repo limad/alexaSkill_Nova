@@ -119,7 +119,7 @@
       "isAvailableWorldwide": true,
       "locales": {
         "fr-FR": {
-          "name": "Frida",
+          "name": "Assistant Nova",
           "summary": "Pilotez votre maison à la voix grâce aux interactions de votre Jeedom.",
           "description": "Ce skill envoie vos phrases aux interactions de votre serveur Jeedom et lit la réponse. Sur un Echo Show, il ouvre aussi votre dashboard Jeedom.",
           "smallIconUri": "file://assets/images/common_smallIconUri.png",
@@ -131,7 +131,7 @@
           ]
         },
         "fr-CA": {
-          "name": "Frida",
+          "name": "Assistant Nova",
           "summary": "Pilotez votre maison à la voix grâce aux interactions de votre Jeedom.",
           "description": "Ce skill envoie vos phrases aux interactions de votre serveur Jeedom et lit la réponse. Sur un Echo Show, il ouvre aussi votre dashboard Jeedom.",
           "smallIconUri": "file://assets/images/common_smallIconUri.png",
@@ -143,7 +143,7 @@
           ]
         },
         "en-US": {
-          "name": "Frida",
+          "name": "Nova Assistant",
           "summary": "Control your home by voice through your Jeedom interactions.",
           "description": "This skill sends your sentences to the interactions of your Jeedom server and reads the answer aloud. On an Echo Show it can also open your Jeedom dashboard.",
           "smallIconUri": "file://assets/images/common_smallIconUri.png",
@@ -155,7 +155,7 @@
           ]
         },
         "en-GB": {
-          "name": "Frida",
+          "name": "Nova Assistant",
           "summary": "Control your home by voice through your Jeedom interactions.",
           "description": "This skill sends your sentences to the interactions of your Jeedom server and reads the answer aloud. On an Echo Show it can also open your Jeedom dashboard.",
           "smallIconUri": "file://assets/images/common_smallIconUri.png",
@@ -167,7 +167,7 @@
           ]
         },
         "en-CA": {
-          "name": "Frida",
+          "name": "Nova Assistant",
           "summary": "Control your home by voice through your Jeedom interactions.",
           "description": "This skill sends your sentences to the interactions of your Jeedom server and reads the answer aloud. On an Echo Show it can also open your Jeedom dashboard.",
           "smallIconUri": "file://assets/images/common_smallIconUri.png",
@@ -179,7 +179,7 @@
           ]
         },
         "es-ES": {
-          "name": "Frida",
+          "name": "Asistente Nova",
           "summary": "Controla tu casa por voz con las interacciones de tu Jeedom.",
           "description": "Esta skill envía tus frases a las interacciones de tu servidor Jeedom y lee la respuesta. En un Echo Show también abre tu panel de Jeedom.",
           "smallIconUri": "file://assets/images/common_smallIconUri.png",
@@ -191,7 +191,7 @@
           ]
         },
         "de-DE": {
-          "name": "Frida",
+          "name": "Nova Assistent",
           "summary": "Steuere dein Zuhause per Sprache über die Interaktionen deines Jeedom.",
           "description": "Dieser Skill sendet deine Sätze an die Interaktionen deines Jeedom-Servers und liest die Antwort vor. Auf einem Echo Show öffnet er auch dein Jeedom-Dashboard.",
           "smallIconUri": "file://assets/images/common_smallIconUri.png",
