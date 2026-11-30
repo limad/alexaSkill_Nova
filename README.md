@@ -43,7 +43,7 @@ Skill Alexa qui envoie vos phrases au **plugin Jeedom Alexa** (`alexaapiv2`) et 
    - nom : `Assistant Nova` (au choix), langue principale : **French (FR)** ;
    - type d'expérience : *Other* → modèle **Custom** → hébergement **Alexa-hosted (Python)** ;
    - région d'hébergement : **EU (Ireland)** pour l'Europe ;
-   - modèle de départ : **Import skill** avec l'URL de ce dépôt (`https://github.com/limad/alexaSkill_Frida.git`).
+   - modèle de départ : **Import skill** avec l'URL de ce dépôt (`https://github.com/limad/alexaSkill_Nova.git`).
 
    Amazon importe le code (`lambda/`), la fiche du skill avec l'écran APL (`skill-package/skill.json`), les icônes et le modèle vocal de la langue choisie (French (FR), et French (CA) recopiée automatiquement), puis le compile : il n'y a rien à coller. Le nom du skill est celui tapé dans le formulaire.
 2. Onglet **Code** : ouvrez `lambda/config.py`, renseignez-le (voir ci-dessous), puis **Save** et **Deploy**.
