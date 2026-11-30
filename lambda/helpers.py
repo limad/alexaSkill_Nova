@@ -79,6 +79,16 @@ def as_text(value):
     return "" if value is None else str(value).strip()
 
 
+# Écran d'un Echo Show après une réponse : carte du skill, page JEEDOM_DASHBOARD rouverte
+# dans le navigateur (ex. homeDash déjà affiché), ou aucun écran.
+SCREEN_REPLIES = ("card", "open", "none")
+
+
+def as_choice(value, choices, default):
+    value = as_text(value).lower()
+    return value if value in choices else default
+
+
 def load_config(path):
     """Charge config.py et renvoie un dict typé. Ne lève jamais d'exception."""
     raw = read_config_module(path)
@@ -92,6 +102,7 @@ def load_config(path):
         "keep_session_open": as_bool(raw.get("keep_session_open"), True),
         "keep_session_open_oneshot": as_bool(raw.get("keep_session_open_oneshot"), False),
         "suppress_greeting": as_bool(raw.get("suppress_greeting"), False),
+        "screen_reply": as_choice(raw.get("screen_reply"), SCREEN_REPLIES, "card"),
         "debug": as_bool(raw.get("debug"), False),
     }
 

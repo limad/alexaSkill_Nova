@@ -17,7 +17,14 @@ class TestConfig:
         assert cfg["keep_session_open"] is True
         assert cfg["keep_session_open_oneshot"] is False
         assert cfg["debug"] is False
+        assert cfg["screen_reply"] == "card"
         assert helpers.config_errors(cfg) == ["jeedom_url", "jeedom_apikey"]
+
+    @pytest.mark.parametrize("value, expected", [("open", "open"), (" NONE ", "none"), ("autre", "card"), (None, "card")])
+    def test_screen_reply(self, tmp_path, value, expected):
+        path = tmp_path / "config.py"
+        path.write_text("SCREEN_REPLY = %r\n" % value, encoding="utf-8")
+        assert helpers.load_config(str(path))["screen_reply"] == expected
 
     def test_spaces_and_trailing_slash(self, tmp_path):
         cfg = helpers.load_config(write(tmp_path, 'JEEDOM_URL = " https://jeedom.example/ "\nJEEDOM_APIKEY= "abcdefghijklmnopq"\n'))
