@@ -269,14 +269,14 @@ class Turn(object):
                 "welcome": text,
                 "hint": hint,
                 "button": self.texts["echo_screen_button_text"],
-                "url": self.page_url(),
+                "url": DASHBOARD_URL,
             }},
         ))
 
     def reply_screen(self, reply=None):
         """Écran d'une réponse (ou de l'accueil si `reply` est None) selon SCREEN_REPLY :
-        « card » = carte du skill, « open » = page du dashboard rouverte (un Echo Show qui
-        affichait homeDash le retrouve), « none » = aucune directive d'écran."""
+        « card » = carte du skill, « open » = page du dashboard rouverte, « none » = aucune
+        directive d'écran (la page déjà affichée reste visible)."""
         if not self.has_screen:
             return
         mode = CONFIG.get("screen_reply", "card")
@@ -285,15 +285,11 @@ class Turn(object):
         elif mode == "card":
             self.show_screen(reply)
 
-    def page_url(self):
-        """Page du dashboard ; jeeViewer.php du plugin y reçoit sa signature (jamais journalisée)."""
-        return helpers.signed_viewer_url(DASHBOARD_URL, CONFIG["jeedom_apikey"], time.time())
-
     def open_url(self):
         # OpenURL a besoin d'un document APL affiché : on rend un document vide.
         self.builder.add_directive(RenderDocumentDirective(token=APL_TOKEN, document=APL_EMPTY))
         self.builder.add_directive(ExecuteCommandsDirective(
-            token=APL_TOKEN, commands=[OpenUrlCommand(source=self.page_url())]))
+            token=APL_TOKEN, commands=[OpenUrlCommand(source=DASHBOARD_URL)]))
 
     def open_dashboard(self):
         if not self.has_screen:
