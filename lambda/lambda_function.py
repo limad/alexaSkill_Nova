@@ -269,7 +269,7 @@ class Turn(object):
                 "welcome": text,
                 "hint": hint,
                 "button": self.texts["echo_screen_button_text"],
-                "url": DASHBOARD_URL,
+                "url": self.page_url(),
             }},
         ))
 
@@ -285,11 +285,15 @@ class Turn(object):
         elif mode == "card":
             self.show_screen(reply)
 
+    def page_url(self):
+        """Page du dashboard ; jeeViewer.php du plugin y reçoit sa signature (jamais journalisée)."""
+        return helpers.signed_viewer_url(DASHBOARD_URL, CONFIG["jeedom_apikey"], time.time())
+
     def open_url(self):
         # OpenURL a besoin d'un document APL affiché : on rend un document vide.
         self.builder.add_directive(RenderDocumentDirective(token=APL_TOKEN, document=APL_EMPTY))
         self.builder.add_directive(ExecuteCommandsDirective(
-            token=APL_TOKEN, commands=[OpenUrlCommand(source=DASHBOARD_URL)]))
+            token=APL_TOKEN, commands=[OpenUrlCommand(source=self.page_url())]))
 
     def open_dashboard(self):
         if not self.has_screen:

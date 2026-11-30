@@ -5,10 +5,13 @@ Aucune dépendance à ask-sdk ni à requests : tout est testable directement.
 """
 import functools
 import glob
+import hashlib
+import hmac
 import html
 import os
 import re
 import unicodedata
+from urllib.parse import urlencode, urlsplit, urlunsplit
 from xml.sax.saxutils import escape
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -282,3 +285,20 @@ def dashboard_url(base_url, dashboard):
     if re.match(r"^https?://", target, re.I):
         return target
     return "{}/{}".format((base_url or "").rstrip("/"), target.lstrip("/"))
+
+
+# Page d'ouverture signée du plugin (celle du skill JeeViewer) : connecte l'utilisateur dédié
+# alexa_viewer puis redirige vers la page choisie dans le plugin (ex. homeDash). Sans elle,
+# une page rouverte sur l'Echo Show demande à se connecter dès que le cookie a expiré (24 h).
+VIEWER_PATH = "/plugins/alexaapiv2/core/php/jeeViewer.php"
+
+
+def signed_viewer_url(url, apikey, now, view="desktop"):
+    """Ajoute à une adresse de jeeViewer.php sa signature (HMAC-SHA256 de « t|view|| » par la
+    clé du plugin, valable 60 s, comme le skill JeeViewer). Toute autre adresse est rendue telle quelle."""
+    parts = urlsplit(url or "")
+    if not parts.path.endswith(VIEWER_PATH) or not apikey:
+        return url
+    t = str(int(now))
+    sig = hmac.new(apikey.encode("utf-8"), "{}|{}||".format(t, view).encode("utf-8"), hashlib.sha256).hexdigest()
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode({"t": t, "view": view, "sig": sig}), ""))
