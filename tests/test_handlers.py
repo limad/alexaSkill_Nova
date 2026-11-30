@@ -213,12 +213,11 @@ class TestReplyScreen:
         assert data["hint"].startswith("Touchez le bouton")
 
     def test_open_mode_reopens_dashboard(self, setup):
-        # Echo Show qui affiche homeDash : la réponse ne le recouvre pas, la page est rouverte.
-        setup(screen_reply="open", jeedom_dashboard="http://192.168.1.10/plugins/homeDash/app/")
+        setup(screen_reply="open", jeedom_dashboard="https://j.example/index.php?v=d&p=plan&plan_id=2")
         rb = run(query("température salon", apl=True))
         render, execute = rb.directives
         assert render.document == lf.APL_EMPTY
-        assert execute.commands[0].source == "http://192.168.1.10/plugins/homeDash/app/"
+        assert execute.commands[0].source == "https://j.example/index.php?v=d&p=plan&plan_id=2"
         assert rb.speech == "C'est fait."
         launch = run(make_input("LaunchRequest", apl=True))
         assert launch.directives[0].document == lf.APL_EMPTY

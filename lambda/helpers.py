@@ -80,7 +80,7 @@ def as_text(value):
 
 
 # Écran d'un Echo Show après une réponse : carte du skill, page JEEDOM_DASHBOARD rouverte
-# dans le navigateur (ex. homeDash déjà affiché), ou aucun écran.
+# dans le navigateur, ou aucun écran (la page déjà affichée reste visible).
 SCREEN_REPLIES = ("card", "open", "none")
 
 

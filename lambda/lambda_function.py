@@ -275,8 +275,8 @@ class Turn(object):
 
     def reply_screen(self, reply=None):
         """Écran d'une réponse (ou de l'accueil si `reply` est None) selon SCREEN_REPLY :
-        « card » = carte du skill, « open » = page du dashboard rouverte (un Echo Show qui
-        affichait homeDash le retrouve), « none » = aucune directive d'écran."""
+        « card » = carte du skill, « open » = page du dashboard rouverte, « none » = aucune
+        directive d'écran (la page déjà affichée reste visible)."""
         if not self.has_screen:
             return
         mode = CONFIG.get("screen_reply", "card")
