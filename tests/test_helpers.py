@@ -203,14 +203,3 @@ class TestDashboardUrl:
     ])
     def test_build(self, dashboard, expected):
         assert helpers.dashboard_url("https://j.example/", dashboard) == expected
-
-
-class TestSignedViewerUrl:
-    def test_other_pages_unchanged(self):
-        assert helpers.signed_viewer_url("http://b/plugins/homeDash/app/", "k" * 20, 1000) == "http://b/plugins/homeDash/app/"
-
-    def test_signature_matches_jeeviewer(self):
-        import hashlib, hmac
-        url = helpers.signed_viewer_url("http://b/plugins/alexaapiv2/core/php/jeeViewer.php?old=1", "secret", 1700000000.7)
-        sig = hmac.new(b"secret", b"1700000000|desktop||", hashlib.sha256).hexdigest()
-        assert url == "http://b/plugins/alexaapiv2/core/php/jeeViewer.php?t=1700000000&view=desktop&sig=" + sig

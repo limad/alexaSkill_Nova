@@ -65,7 +65,7 @@ Une ligne par réglage : texte entre guillemets (`JEEDOM_URL = "https://…"`), 
 | `KEEP_SESSION_OPEN` | `True` | Garder la session ouverte après une réponse quand le skill a été ouvert (« Alexa, ouvre … ») |
 | `KEEP_SESSION_OPEN_ONESHOT` | `False` | Garder aussi la session ouverte après une demande directe (« Alexa, demande à … de … ») : Alexa demande « Autre chose ? » |
 | `SUPPRESS_GREETING` | `False` | Ne pas prononcer le message d'accueil à l'ouverture |
-| `SCREEN_REPLY` | `"card"` | Écran d'un Echo Show après une réponse : `"card"` (texte de la réponse et bouton « Ouvrir Jeedom »), `"open"` (rouvre `JEEDOM_DASHBOARD` dans le navigateur, ex. `http://<jeedom interne>/plugins/alexaapiv2/core/php/jeeViewer.php` : Nova la signe comme le skill JeeViewer, le plugin reconnecte l'Echo Show et rouvre la page choisie pour JeeViewer, homeDash compris, sans demander de connexion), `"none"` (aucun écran) |
+| `SCREEN_REPLY` | `"card"` | Écran d'un Echo Show après une réponse : `"card"` (texte de la réponse et bouton « Ouvrir Jeedom »), `"open"` (rouvre `JEEDOM_DASHBOARD` dans le navigateur, ex. l'adresse **interne** complète de homeDash quand l'Echo Show l'affiche : la réponse ne le recouvre plus), `"none"` (aucun écran) |
 | `DEBUG` | `False` | Logs détaillés dans CloudWatch (la clé API n'y apparaît jamais) |
 
 Les textes et mots-clés (ouverture du dashboard, mots de sortie) sont dans `lambda/locale/<langue>.lang`.
