@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Réglages du skill Frida. Le plugin alexaapiv2 réécrit ce fichier à chaque déploiement.
+# Réglages du skill Nova. Le plugin alexaapiv2 réécrit ce fichier à chaque déploiement.
 # Installation à la main : valeurs entre guillemets ; True / False sans guillemets.
 
 # Obligatoire

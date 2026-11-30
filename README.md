@@ -1,8 +1,8 @@
-# Frida — skill Alexa pour Jeedom (Alexa-Hosted)
+# Nova (« assistant nova ») — skill Alexa pour Jeedom (Alexa-Hosted)
 
 [Français](#français) · [English](#english)
 
-Skill Alexa qui envoie vos phrases au **plugin Jeedom Alexa** (`alexaapiv2`) et lit la réponse : interactions Jeedom, IA (`ai_assistant`, `mcp_jeedom`). Sur Echo Show, il ouvre aussi votre dashboard Jeedom. Frida n'appelle que l'endpoint vocal du plugin, avec la clé API du plugin : jamais l'API du core ni sa clé.
+Skill Alexa qui envoie vos phrases au **plugin Jeedom Alexa** (`alexaapiv2`) et lit la réponse : interactions Jeedom, IA (`ai_assistant`, `mcp_jeedom`). Sur Echo Show, il ouvre aussi votre dashboard Jeedom. Nova n'appelle que l'endpoint vocal du plugin, avec la clé API du plugin : jamais l'API du core ni sa clé.
 
 > **Crédits** — Adaptation de [HomeAssistantAssist](https://github.com/fabianosan/HomeAssistantAssist) de **Fabiano Santos** ([@fabianosan](https://github.com/fabianosan)), version du commit `7dfc40c` (16/10/2025). Le principe (intention unique `{query}` + slot `AMAZON.Person`, écran APL avec bouton, mots de sortie, 14 langues, démarrage par phrase pré-enregistrée — non reprise ici) vient de ce projet.
 >
@@ -25,7 +25,7 @@ Skill Alexa qui envoie vos phrases au **plugin Jeedom Alexa** (`alexaapiv2`) et 
 - **Répéter** : « répète », « redis », « tu peux répéter » redit la dernière réponse de Jeedom (sans la redemander à Jeedom), choix en attente compris.
 - **Dashboard** : « ouvre jeedom », « ouvre le tableau de bord »… ouvre le dashboard dans le navigateur de l'Echo Show. L'écran affiche aussi un bouton « Ouvrir Jeedom », avec le message d'accueil à l'ouverture du skill, puis le texte de chaque réponse.
 - **Plugin Alexa** : le plugin choisit la voie (interactions, LLM avec le contexte de la maison, MCP en asynchrone) et peut demander « Veux-tu dire… ? » (voir plus bas).
-- **Questions des scénarios** : pour qu'un scénario pose une question et attende votre réponse, utilisez le skill `premiumAsk` du plugin Alexa, pas Frida.
+- **Questions des scénarios** : pour qu'un scénario pose une question et attende votre réponse, utilisez le skill `premiumAsk` du plugin Alexa, pas Nova.
 
 ### Prérequis
 
@@ -35,12 +35,12 @@ Skill Alexa qui envoie vos phrases au **plugin Jeedom Alexa** (`alexaapiv2`) et 
 
 ### Installation
 
-**Avec le plugin Alexa (`alexaapiv2`)** : page du plugin → *Skills Alexa* → **Déployer Skill Frida**. Le plugin télécharge ce dépôt, génère `config.py` (URL externe et clé du plugin), puis crée ou met à jour le skill sur votre compte développeur Amazon (code, 7 langues, compilation, activation). Relancez le bouton après chaque mise à jour du dépôt. Les réglages facultatifs de `config.py` (page du dashboard, session, accueil, certificat, journaux) se règlent dans la configuration du plugin Alexa, onglet *Skills et IA*, et sont pris en compte au déploiement suivant.
+**Avec le plugin Alexa (`alexaapiv2`)** : page du plugin → *Skills Alexa* → **Déployer Skill Nova**. Le plugin télécharge ce dépôt, génère `config.py` (URL externe et clé du plugin), puis crée ou met à jour le skill sur votre compte développeur Amazon (code, 7 langues, compilation, activation). Relancez le bouton après chaque mise à jour du dépôt. Les réglages facultatifs de `config.py` (page du dashboard, session, accueil, certificat, journaux) se règlent dans la configuration du plugin Alexa, onglet *Skills et IA*, et sont pris en compte au déploiement suivant.
 
 **À la main** (sans le plugin), tout se fait dans la [console développeur Alexa](https://developer.amazon.com/alexa/console/ask) :
 
 1. **Create Skill**
-   - nom : `Frida` (au choix), langue principale : **French (FR)** ;
+   - nom : `Assistant Nova` (au choix), langue principale : **French (FR)** ;
    - type d'expérience : *Other* → modèle **Custom** → hébergement **Alexa-hosted (Python)** ;
    - région d'hébergement : **EU (Ireland)** pour l'Europe ;
    - modèle de départ : **Import skill** avec l'URL de ce dépôt (`https://github.com/limad/alexaSkill_Frida.git`).
@@ -76,13 +76,13 @@ Par défaut « **assistant nova** » (fr), « nova assistant » (en), « nova as
 
 ### Plugin Alexa : IA et choix
 
-Frida envoie la phrase à `plugins/alexaapiv2/core/php/voiceRouter.php`, le même point d'entrée que le skill `premiumAsk` :
+Nova envoie la phrase à `plugins/alexaapiv2/core/php/voiceRouter.php`, le même point d'entrée que le skill `premiumAsk` :
 
-- le plugin choisit : interactions, LLM avec le contexte de la maison (`ai_assistant`), ou client MCP (`mcp_jeedom`) en asynchrone (« Je m'en occupe », la réponse est lue ensuite sur l'Echo et Frida ferme la session) ; ces réglages se font dans le plugin Alexa ;
-- un Echo désactivé dans le plugin Alexa reçoit « Cet appareil n'est pas autorisé… » et Frida ferme la session ;
-- l'identifiant Alexa de l'appareil est envoyé : le plugin le relie à l'Echo (pièce, réponse asynchrone). Ces identifiants sont propres à chaque skill : la liaison se fait d'elle-même au premier usage de Frida sur chaque Echo ;
+- le plugin choisit : interactions, LLM avec le contexte de la maison (`ai_assistant`), ou client MCP (`mcp_jeedom`) en asynchrone (« Je m'en occupe », la réponse est lue ensuite sur l'Echo et Nova ferme la session) ; ces réglages se font dans le plugin Alexa ;
+- un Echo désactivé dans le plugin Alexa reçoit « Cet appareil n'est pas autorisé… » et Nova ferme la session ;
+- l'identifiant Alexa de l'appareil est envoyé : le plugin le relie à l'Echo (pièce, réponse asynchrone). Ces identifiants sont propres à chaque skill : la liaison se fait d'elle-même au premier usage de Nova sur chaque Echo ;
 - quand Jeedom propose un choix (« Veux-tu dire : Lampe salon ? », « 1 : salon, 2 : cuisine »), répondez « oui », « non », ou le numéro (« deux », « le deuxième ») ;
-- en cas d'échec (plugin désactivé, clé refusée, délai dépassé), Frida dit pourquoi ; il n'existe pas de repli sur le core.
+- en cas d'échec (plugin désactivé, clé refusée, délai dépassé), Nova dit pourquoi ; il n'existe pas de repli sur le core.
 
 ### Echo Show
 
@@ -109,7 +109,7 @@ Les tests n'ont pas besoin du SDK Alexa (stubs dans `tests/conftest.py`). Si `as
 
 ### Différences avec HomeAssistantAssist
 
-| Sujet | Original (Home Assistant) | Frida |
+| Sujet | Original (Home Assistant) | Nova |
 |---|---|---|
 | Appel serveur | `POST /api/conversation/process`, jeton Bearer | Endpoint vocal du plugin Alexa, clé du plugin en en-tête `Authorization` |
 | Suivi de conversation | `conversation_id` en **variable globale** de la Lambda : partagé entre utilisateurs et gardé d'une session à l'autre | Géré par le plugin Alexa ; rien de partagé dans la Lambda |
@@ -132,7 +132,7 @@ Les tests n'ont pas besoin du SDK Alexa (stubs dans `tests/conftest.py`). Si `as
 
 ## English
 
-Alexa skill that sends your sentences to the **Jeedom Alexa plugin** (`alexaapiv2`) and reads the answer aloud: Jeedom interactions, AI (`ai_assistant`, `mcp_jeedom`). On an Echo Show it also shows each answer on screen and can open your Jeedom dashboard. Frida only calls the plugin's voice endpoint, with the plugin API key — never the core API nor its key.
+Alexa skill that sends your sentences to the **Jeedom Alexa plugin** (`alexaapiv2`) and reads the answer aloud: Jeedom interactions, AI (`ai_assistant`, `mcp_jeedom`). On an Echo Show it also shows each answer on screen and can open your Jeedom dashboard. Nova only calls the plugin's voice endpoint, with the plugin API key — never the core API nor its key.
 
 > **Credits** — Adapted from [HomeAssistantAssist](https://github.com/fabianosan/HomeAssistantAssist) by **Fabiano Santos** ([@fabianosan](https://github.com/fabianosan)), commit `7dfc40c`. The original repository has **no license**; this project reuses its concept with code rewritten for Jeedom and credits it above. The original author can reach us through an issue on this repository.
 
@@ -144,7 +144,7 @@ Alexa skill that sends your sentences to the **Jeedom Alexa plugin** (`alexaapiv
 
 ### Installation
 
-**With the Alexa plugin (`alexaapiv2`)**: plugin page → *Skills Alexa* → **Déployer Skill Frida** (downloads this repository, writes `config.py` with the external URL and the plugin key, creates or updates the skill, builds and enables it). The optional `config.py` settings (dashboard page, session, greeting, certificate, logs) are set in the Alexa plugin configuration, *Skills et IA* tab, and applied at the next deployment.
+**With the Alexa plugin (`alexaapiv2`)**: plugin page → *Skills Alexa* → **Déployer Skill Nova** (downloads this repository, writes `config.py` with the external URL and the plugin key, creates or updates the skill, builds and enables it). The optional `config.py` settings (dashboard page, session, greeting, certificate, logs) are set in the Alexa plugin configuration, *Skills et IA* tab, and applied at the next deployment.
 
 "Repeat" / "say that again" repeats Jeedom's last answer without asking Jeedom again.
 
@@ -180,7 +180,7 @@ Default: "nova assistant" (en), "assistant nova" (fr), "nova assistent" (de), "a
 
 ### Scenario questions
 
-To have a scenario ask a question and wait for your answer, use the `premiumAsk` skill of the Alexa plugin, not Frida.
+To have a scenario ask a question and wait for your answer, use the `premiumAsk` skill of the Alexa plugin, not Nova.
 
 ### Tests
 

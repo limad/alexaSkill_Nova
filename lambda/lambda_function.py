@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Skill Alexa « Frida » (nom affiché : Assistant Nova) : envoie la phrase de l'utilisateur au routeur vocal du
+"""Skill Alexa « Assistant Nova » : envoie la phrase de l'utilisateur au routeur vocal du
 plugin Jeedom alexaapiv2 (interactions, IA), seul endpoint Jeedom appelé.
 
 Adapté de HomeAssistantAssist (https://github.com/fabianosan/HomeAssistantAssist)
